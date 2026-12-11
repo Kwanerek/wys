@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdjęcie</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#1d1d1b;--soft:#6a665c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--ink:#eeeae0;--soft:#a7a294}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,sans-serif;padding:24px}
+figure{margin:0;max-width:720px;width:100%;text-align:center}
+img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{margin-top:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<figure>
+  <!--
+    JAK ZMIENIĆ ZDJĘCIE:
+    1. Wrzuć swoje zdjęcie do tego samego folderu co ten plik i nazwij je  zdjecie.jpg
+       (albo zmień nazwę w src poniżej, np. src="moje-foto.png").
+    2. Gdy pliku zdjecie.jpg nie ma, wyświetla się szare zdjęcie przykładowe.
+    3. Opis pod zdjęciem zmienisz w <figcaption> poniżej, a tekst alternatywny (dla czytników ekranu) w atrybucie alt.
+  -->
+  <img id="foto" src="zdjecie.jpg" alt="Post Artura Wysockiego z 31 maja 2015">
+  <figcaption>Post Artura Wysockiego – 31 maja 2015</figcaption>
+</figure>
+<script>
+/* Zdjęcie zastępcze – pokazuje się tylko, gdy nie ma pliku zdjecie.jpg */
+var PLACEHOLDER="data:image/svg+xml;utf8,"+encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#c9c4b6"/>'+
+'<circle cx="270" cy="190" r="48" fill="#a9a493"/><path d="M0 500V380l190-120 150 100 170-170 290 210v100z" fill="#a9a493"/>'+
+'<text x="400" y="460" font-family="sans-serif" font-size="26" text-anchor="middle" fill="#5c584c">Zdjęcie przykładowe – wrzuć zdjecie.jpg</text></svg>');
+var img=document.getElementById("foto");
+img.addEventListener("error",function(){if(img.src!==PLACEHOLDER)img.src=PLACEHOLDER});
+</script>
+</body>
+</html>
